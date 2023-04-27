@@ -27,3 +27,10 @@ sudo apt-get install build-essential
 
 ### Windows
 Por ser nativo do Linux não é possível utilizar diretamente o GCC no Windows. No entanto alguns projetos fizeram adicionam as funcionalidades do Linux no Windows que permite a utilização do GCC, e a principal iniciativa é o [MSYS2](https://www.msys2.org/)
+
+O MSYS2 é um terminal que voce usa ao invés do prompt normal do Windows, o que permite utilizar todo o ecossistema do Unix no Windows.
+O MSYS2 inclue o [pacman](https://wiki.archlinux.org/index.php/pacman) que é um gerenciador de pacotes do Arch Linux que facilita a instalação de bibliotecas.
+Depois de instalado o MSYS2 tem vários ícones para iniciar que tem propósitos diferentes.
++ *MSYS2*: Cria um ambiente nativo no Unix, onde os programas compilados só vão funcionar nesse ambiente devido às dependências do Unix
++ *MINGW64*: Cria um ambiente do Unix mas convertendo tudo para o Windows, permitindo criar programas nativos do Windows que funcionarão sem dependências do Unix
+
