@@ -32,7 +32,7 @@ O MSYS2 é um terminal que voce usa ao invés do prompt normal do Windows, o que
 O MSYS2 inclue o [pacman](https://wiki.archlinux.org/index.php/pacman) que é um gerenciador de pacotes do Arch Linux que facilita a instalação de bibliotecas.
 Depois de instalado o MSYS2 tem vários ícones para iniciar que tem propósitos diferentes.
 + *MSYS2*: Cria um ambiente nativo no Unix, onde os programas compilados só vão funcionar nesse ambiente devido às dependências do Unix
-+ *MINGW64*: Cria um ambiente do Unix mas convertendo tudo para o Windows, permitindo criar programas nativos do Windows que funcionarão sem dependências do Unix
++ *MINGW64*: Cria um ambiente do Unix mas permitindo criar programas nativos do Windows que funcionarão sem dependências do Unix
 
 Para o nosso desenvolvimento vamos usar o ambiente MINGW64. Após instalado use os comandos abaixo para instalar o GCC
 
@@ -40,4 +40,18 @@ Para o nosso desenvolvimento vamos usar o ambiente MINGW64. Após instalado use 
 pacman -Syu
 pacman -S base-devel
 pacman -S mingw-w64-x86_64-toolchain
+```
+### Android
+Usando o Termux no Android podemos instalar o build essential que automaticamente instala o GCC e toda a Toolchain básica:
+
+```
+pkg install build-essential
+```
+```
+
+### iOS
+Usando o iSH no iOS podemos instalar o pacote build base que automaticamente instala o GCC e toda a Toolchain básica:
+
+```
+apk app build-base
 ```
