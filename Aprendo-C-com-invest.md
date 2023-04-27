@@ -11,8 +11,8 @@ Voce pode treinar no seu computador com Windows, Linux, macOs, ou mesmo a partir
 + No IPhone utilize o [iSH](https://apps.apple.com/us/app/ish-shell/id1436902243)
 
 # Instalando um compilador
-Na maioria das linguagens da moda atuais como PHP, Python ou Javascript (com Node.JS) são executados da forma interpretada, ou seja, você salva o código em um arquivo e executa o interpretador para fazer o programa funcionar.
-No C os programas são compilados, ou seja, antes de executá-lo você deve fazer o processo de transformar o código fonte em um executável. Assim eles funcionam de forma independente sem precisar de nada adicional.
+A maioria das linguagens populares atuais como PHP, Python ou Javascript (com Node.JS) os programas são executados da forma interpretada, ou seja, você salva o código em um arquivo e executa o interpretador para fazer o programa funcionar.
+Os programas em C precisam ser compilados para poder executar, assim eles funcionam de forma independente, assim como qualquer outro programa em seu computador 
 
 ## GCC
 O GCC é um compilador gratuito e extremamente popular. Ele consegue compilar além de C, várias outras linguagens e criando executáveis para várias plataformas.
@@ -26,4 +26,4 @@ sudo apt-get install build-essential
 ```
 
 ### Windows
-Por ser nativo do Linux não é possível utilizar nativamente ele no Windows. No entanto alguns projetos fizeram essa conversão
+Por ser nativo do Linux não é possível utilizar diretamente o GCC no Windows. No entanto alguns projetos fizeram adicionam as funcionalidades do Linux no Windows que permite a utilização do GCC, e a principal iniciativa é o [MSYS2](https://www.msys2.org/)
