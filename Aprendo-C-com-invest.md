@@ -35,7 +35,6 @@ Depois de instalado o MSYS2 tem vários ícones para iniciar que tem propósitos
 + *MINGW64*: Cria um ambiente do Unix mas permitindo criar programas nativos do Windows que funcionarão sem dependências do Unix
 
 Para o nosso desenvolvimento vamos usar o ambiente MINGW64. Após instalado use os comandos abaixo para instalar o GCC
-
 ```
 pacman -Syu
 pacman -S base-devel
@@ -43,15 +42,11 @@ pacman -S mingw-w64-x86_64-toolchain
 ```
 ### Android
 Usando o Termux no Android podemos instalar o build essential que automaticamente instala o GCC e toda a Toolchain básica:
-
 ```
 pkg install build-essential
 ```
-```
-
 ### iOS
 Usando o iSH no iOS podemos instalar o pacote build base que automaticamente instala o GCC e toda a Toolchain básica:
-
 ```
 apk app build-base
 ```
