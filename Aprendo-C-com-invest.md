@@ -48,5 +48,5 @@ pkg install build-essential
 ### iOS
 Usando o iSH no iOS podemos instalar o pacote build base que automaticamente instala o GCC e toda a Toolchain básica:
 ```
-apk app build-base
+apk add build-base
 ```
