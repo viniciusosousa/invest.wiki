@@ -34,3 +34,10 @@ Depois de instalado o MSYS2 tem vários ícones para iniciar que tem propósitos
 + *MSYS2*: Cria um ambiente nativo no Unix, onde os programas compilados só vão funcionar nesse ambiente devido às dependências do Unix
 + *MINGW64*: Cria um ambiente do Unix mas convertendo tudo para o Windows, permitindo criar programas nativos do Windows que funcionarão sem dependências do Unix
 
+Para o nosso desenvolvimento vamos usar o ambiente MINGW64. Após instalado use os comandos abaixo para instalar o GCC
+
+```
+pacman -Syu
+pacman -S base-devel
+pacman -S mingw-w64-x86_64-toolchain
+```
