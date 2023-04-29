@@ -2,7 +2,7 @@ O C é uma linguagem procedural, onde a principal é a função `main()` que car
 
 Diferente das linguagens populares atuais, o C não tem nenhuma função disponível, todas você precisa adicionar alguma biblioteca. A linguagem é basicamente composta de estrutura de controle da lógica de execução e alocação de dados na memória.  
 
-No entanto o C vem com várias bibliotecas padrões,  que permitem você usar recursos básicos como exibir algo na tela com um `print()`. Isso é devido que na lógica da compilação, todas as bibliotecas que voce adicionar, vão ser embutidas no seu programa, inclusive a biblioteca que contém a definicao da função `print()`. Assim para evitar adicionar bibliotecas desnecessárias no seu executável,  voce deve explicitamente declarar quais bibliotecas você vai usar.
+No entanto o C vem com várias bibliotecas padrões,  que permitem você usar recursos básicos como exibir algo na tela com um `printf()`. Isso é devido que na lógica da compilação, todas as bibliotecas que voce adicionar, vão ser embutidas no seu programa, inclusive a biblioteca que contém a definicao da função `printf()`. Assim para evitar adicionar bibliotecas desnecessárias no seu executável,  voce deve explicitamente declarar quais bibliotecas você vai usar.
 
 Além das bibliotecas padrões do C, você pode instalar no seu ambiente, bibliotecas de desenvolvimento para adicionar recursos que não vem por padrão na linguagem, como acesso a um banco de dados, biblioteca de comunicação na rede, etc
 
