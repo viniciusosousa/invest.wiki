@@ -20,12 +20,11 @@ Apesar do C não ser uma linguagem orientada a objetos pois nasceu antes, a lóg
 O conceito de pointer é bem confuso para quem usa as linguagens atuais, mas na prática você precisa saber de duas coisas:
 
 * Para declarar:
-`Tipo  *nome_variavel`
-* Para receber um objeto:
-`&nome_variavel` 
-* Para usar o objeto:
+`Tipo *nome_variavel`
+* Para definir ou usar o objeto:
 `nome_variavel`
-
+* Algumas funções pedem que passe o objeto dentro de uma funçao como referência:
+`&nome_variavel`
 ```
 #include <stdio.h>
 #include <sqlite3.h>
@@ -43,3 +42,16 @@ int main(){
    return 0;
 }
 ```
+
+Vamos para um exemplo do cURL 
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <curl/curl.h>
+
+int main(){
+   CURL *curl;
+   int rc;
+   FILE *fh;
+   fh = fopen("README", "w");
