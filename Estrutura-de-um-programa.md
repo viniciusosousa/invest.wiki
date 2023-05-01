@@ -1,0 +1,47 @@
+Um programa pode ser quebrado em vários arquivos, sendo que em um eles vai chamar a função principal do C `main()`.
+
+```
+#include <stdio.h>
+
+int main(){
+   printf("Hello, World! \n");
+   return 0;
+}
+```
+
+Para usar a função printf() incluimos o header da bibliteca stdio.
+
+###Sqlite
+
+Vamos fazer um programa básico com sqlite. Nesse exemplo demonstramos o uso de variáveis para guardar objetos. 
+
+Apesar do C não ser uma linguagem orientada a objetos pois nasceu antes, a lógica é a mesma. O tipo de variável que recebe objetos é chamada de pointer.
+
+O conceito de pointer é bem confuso para quem usa as linguagens atuais, mas na prática você precisa saber de duas coisas:
+
+Para declarar:
+Tipo  *nome_variavel
+
+Para receber um objeto:
+&nome_variavel  
+
+Para usar o objeto:
+nome_variavel
+
+```
+#include <stdio.h>
+#include <sqlite3.h>
+
+int main(){
+   sqlite3 *db;
+   int rc;
+   rc = sqlite3_open("temp.db", &db);
+   if( rc ){
+      sqlite3_close(db);
+      return(1);
+   }
+   rc = sqlite3_exec(db, "CREATE TABLE TESTE", NULL, NULL, NULL);
+   sqlite3_close(db);
+   return 0;
+}
+```
