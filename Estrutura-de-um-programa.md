@@ -44,7 +44,7 @@ int main(){
 ```
 
 ### cURL
-Vamos para um exemplo do cURL 
+Vamos para um exemplo do cURL. Aqui usamos outra função da Standard Library o fopen e fclose que fazem manipulação básica de arquivos. O header dela vem da `<stdlib.h>`
 
 ```
 #include <stdio.h>
