@@ -25,7 +25,7 @@ int main(){
 }
 ```
 
-Para usar a função printf() incluimos o header da bibliteca stdio.
+Para usar a função `printf()` por exemplo, precisamos incluimos o header da biblioteca `stdio`.
 
 ### Pointers
 Nesses exemploS demonstramos o uso de variáveis para guardar "objetos". 
