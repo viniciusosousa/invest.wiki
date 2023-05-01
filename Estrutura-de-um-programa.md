@@ -11,7 +11,7 @@ int main(){
 
 Para usar a função printf() incluimos o header da bibliteca stdio.
 
-###Sqlite
+### Sqlite
 
 Vamos fazer um programa básico com sqlite. Nesse exemplo demonstramos o uso de variáveis para guardar objetos. 
 
