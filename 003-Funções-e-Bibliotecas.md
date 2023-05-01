@@ -1,4 +1,4 @@
-No C cada bibliteca tem um arquivo header que contem a declaracao de todas as funcoes da biblioteca. Para usar a bibliteca voce adiciona o arquivo header com #include. Por exemplo para usar o sqlite, cURL ou ncurses:
+No C cada bibliteca tem um arquivo header que contem a declaracao de todas as funções da biblioteca. Para usar a bibliteca voce adiciona o arquivo header com #include. Por exemplo para usar o sqlite, cURL ou ncurses:
 ```
 #include <sqlite3.h>
 #include <curl/curl.h>
