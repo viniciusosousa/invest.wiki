@@ -13,7 +13,9 @@ Para usar a função printf() incluimos o header da bibliteca stdio.
 
 ### Sqlite
 
-Vamos fazer um programa básico com sqlite. Nesse exemplo demonstramos o uso de variáveis para guardar objetos. 
+Vamos fazer um programa básico com sqlite. Para quem nao conhece, o SQLite permite criar bancos de dados na forma de um arquivo local.
+
+Nesse exemplo demonstramos o uso de variáveis para guardar objetos. 
 
 Apesar do C não ser uma linguagem orientada a objetos pois nasceu antes, a lógica é a mesma. O tipo de variável que recebe objetos é chamada de pointer.
 
@@ -44,7 +46,9 @@ int main(){
 ```
 
 ### cURL
-Vamos para um exemplo do cURL. Aqui usamos outra função da Standard Library o fopen e fclose que fazem manipulação básica de arquivos. O header dela vem da `<stdlib.h>`
+Vamos para um exemplo do cURL. O cURL permite manipular conexões na internet e fazer transferência de conteúdo.
+
+Aqui vamos usar também outra biblioteca da Standard Library, o `stdlib` que contém funções como a `fopen` e `fclose` que fazem manipulação básica de arquivos. O header dela vem da `<stdlib.h>`
 
 ```
 #include <stdio.h>
@@ -74,3 +78,5 @@ int main(){
 }
 
 ```
+
+### nCurses
