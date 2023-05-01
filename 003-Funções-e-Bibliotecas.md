@@ -1,10 +1,11 @@
-No C cada bibliteca tem um arquivo header que contem a declaracao de todas as funções da biblioteca. Para usar a bibliteca voce adiciona o arquivo header com #include. Por exemplo para usar o sqlite, cURL ou ncurses:
+No C, cada bibliteca tem um arquivo header que contém a declaração de todas as funções da biblioteca. Para usá-la você usa #include. Por exemplo para usar o sqlite, cURL ou ncurses:
 ```
 #include <sqlite3.h>
 #include <curl/curl.h>
 #include <curses.h>
 ```
-As bibliotecas basicas do C estão na Standart Library. As mais comuns são:
+
+As bibliotecas básicas do C estão na Standart Library. As mais comuns são:
 ```
 #include <stdio.h>
 #include <time.h>
@@ -28,11 +29,11 @@ int main(){
 Para usar a função `printf()` por exemplo, precisamos incluimos o header da biblioteca `stdio`.
 
 ### Pointers
-Nesses exemploS demonstramos o uso de variáveis para guardar "objetos". 
+Nesses exemplos demonstramos o uso de variáveis para guardar "objetos". 
 
 Apesar do C não ser uma linguagem oficialmente orientada a objetos, a lógica é praticamente a mesma. O tipo de variável que recebe objetos é chamada de pointer.
 
-Se for olhas os conteúdos sobre pointer são bem confusos para os iniciantes,  ainda mais se já tem alguma prática com as linguagens atuais, mas na prática você precisa saber de duas coisas:
+Os conteúdos sobre pointer são bem confusos para os iniciantes,  ainda mais se já tem alguma prática com linguagens interpretadas, como PHP ou Python, mas na prática você precisa saber de duas coisas:
 
 * Para declarar:
 `Tipo *nome_variavel`
@@ -67,7 +68,7 @@ int main(){
 ### cURL
 Vamos para um exemplo do cURL. O cURL permite manipular conexões na internet e fazer transferência de conteúdo.
 
-Aqui vamos usar também outra biblioteca da Standard Library, o `stdlib` que contém funções como a `fopen` e `fclose` que fazem manipulação básica de arquivos. O header dela vem da `<stdlib.h>`
+Aqui vamos usar também outra biblioteca da Standard Library, o `stdlib` que contém funções as funções `fopen` e `fclose` que fazem manipulação básica de arquivos. O header dela vem da `<stdlib.h>`
 
 ```
 #include <stdio.h>
@@ -100,7 +101,7 @@ int main(){
 
 ### nCurses
 
-A exibição de texto com printf é muito limitada e a biblioteca nCurses permite muitos recursos de manipulação da exibição. Vamos para um exemplo do nCurses:
+A exibição de texto com `printf` é muito limitada, mas a biblioteca nCurses permite muitos recursos de manipulação da exibição. Vamos para um exemplo do nCurses que permite exibir um texto em negrito:
 
 ```
 #include <stdio.h>
