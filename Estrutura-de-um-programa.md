@@ -43,6 +43,7 @@ int main(){
 }
 ```
 
+### cURL
 Vamos para um exemplo do cURL 
 
 ```
