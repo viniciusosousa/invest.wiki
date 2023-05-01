@@ -84,3 +84,24 @@ int main(){
 ```
 
 ### nCurses
+
+A exibição de texto com printf é muito limitada e a biblioteca nCurses permite muitos recursos de manipulação da exibição. Vamos para um exemplo do nCurses:
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <curses.h>
+
+int main(){
+  intsrc();
+  printw("Hello World");
+  move(10,2);
+  attron(A_BOLD);
+  printw("Hello World in another position");
+  refresh();
+  getch();
+  endwin();
+  return 0;
+}
+
+```
