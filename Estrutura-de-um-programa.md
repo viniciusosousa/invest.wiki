@@ -63,7 +63,7 @@ int main(){
    if ( rc != CURLE_OK){
 	printf("Erro ao baixar o arquivo \n")
 	curl_easy_cleanup(curl);
-fclose(fh);
+        fclose(fh);
 	return 1;
    }
    printf("Arquivo baixado com sucesso\n");
