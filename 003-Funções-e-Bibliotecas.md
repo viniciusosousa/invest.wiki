@@ -8,3 +8,11 @@ Por exemplo para usar o sqlite, cURL ou ncurses
 #include <curl/curl.h>
 #include <curses.h>
 ```
+As funções basicas do C estão na Standart Library. As mais comuns são
+```
+#include <stdio.h>
+#include <time.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+```
