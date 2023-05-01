@@ -19,11 +19,11 @@ Apesar do C não ser uma linguagem orientada a objetos pois nasceu antes, a lóg
 
 O conceito de pointer é bem confuso para quem usa as linguagens atuais, mas na prática você precisa saber de duas coisas:
 
-Para declarar:
-Tipo  `*nome_variavel`
-Para receber um objeto:
+* Para declarar:
+`Tipo  *nome_variavel`
+* Para receber um objeto:
 `&nome_variavel` 
-Para usar o objeto:
+* Para usar o objeto:
 `nome_variavel`
 
 ```
