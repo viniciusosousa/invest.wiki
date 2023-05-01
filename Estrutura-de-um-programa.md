@@ -57,7 +57,7 @@ int main(){
    fh = fopen("README", "w");
    curl = curl_easy_init();
    curl_easy_setopt(curl, CURLOPT_URL, "https://raw.githubusercontent.com/curl/curl/master/README");
-   curl_easy_setopt(curl,  CURLOPT_WRITEFUNCTION, NULL);
+   curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, NULL);
    curl_easy_setopt(curl, CURLOPT_WRITEDATA, fh);
    rc = curl_easy_perform(curl);
    if ( rc != CURLE_OK){
