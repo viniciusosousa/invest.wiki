@@ -1,4 +1,5 @@
-Um programa pode ser quebrado em vários arquivos, sendo que em um eles vai chamar a função principal do C `main()`.
+### Arquivos e função `main()`
+Um programa pode ser quebrado em vários arquivos, sendo que um deles vai chamar a função principal do C `main()`.
 
 ```
 #include <stdio.h>
@@ -11,15 +12,12 @@ int main(){
 
 Para usar a função printf() incluimos o header da bibliteca stdio.
 
-### Sqlite
+### Pointers
+Nesses exemploS demonstramos o uso de variáveis para guardar "objetos". 
 
-Vamos fazer um programa básico com sqlite. Para quem nao conhece, o SQLite permite criar bancos de dados na forma de um arquivo local.
+Apesar do C não ser uma linguagem oficialmente orientada a objetos, a lógica é praticamente a mesma. O tipo de variável que recebe objetos é chamada de pointer.
 
-Nesse exemplo demonstramos o uso de variáveis para guardar objetos. 
-
-Apesar do C não ser uma linguagem orientada a objetos pois nasceu antes, a lógica é a mesma. O tipo de variável que recebe objetos é chamada de pointer.
-
-O conceito de pointer é bem confuso para quem usa as linguagens atuais, mas na prática você precisa saber de duas coisas:
+Se for olhas os conteúdos sobre pointer são bem confusos para os iniciantes,  ainda mais se já tem alguma prática com as linguagens atuais, mas na prática você precisa saber de duas coisas:
 
 * Para declarar:
 `Tipo *nome_variavel`
@@ -27,6 +25,12 @@ O conceito de pointer é bem confuso para quem usa as linguagens atuais, mas na 
 `nome_variavel`
 * Algumas funções pedem que passe o objeto dentro de uma funçao como referência:
 `&nome_variavel`
+
+### Sqlite
+
+Vamos fazer um programa básico com sqlite. Para quem nao conhece, o SQLite permite criar bancos de dados na forma de um arquivo local.
+
+
 ```
 #include <stdio.h>
 #include <sqlite3.h>
