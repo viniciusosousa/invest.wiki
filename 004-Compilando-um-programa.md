@@ -2,7 +2,7 @@
 
 Para conseguir compilar um programa com qualquer biblioteca que não seja da Standart Library é necessário ter a versão de desenvolvimento da biblioteca instala no seu computador.
 
-As bibliteca podem estar como código fonte ou já compiladas. As bibliotecas pré-compiladas estão prontas para o uso. 
+As biblitecas podem estar como código fonte ou já compiladas. As bibliotecas pré-compiladas estão prontas para o uso e agilizam a compilação do seu código. Quando a biblioteca está como código fonte, outras complexidades podem surgir como dependências de outras bibliotecas e por aí vai.
 
 Por exemplo para usar o sqlite no Ubuntu
 ```
@@ -28,5 +28,6 @@ gcc helloncurses.c -lncurses -o helloworld
 ```
 No windows adicione e extensão exe
 ```
-gcc helloncurses.c -lncurses -o helloworld.exe
+gcc helloworld.c -lncurses -lsqlite -lcurl -o helloworld.exe
 ```
+Note que não precisa incluir o prefixo lib ou sufixo dev 
