@@ -24,6 +24,14 @@ Diferente da funcionalidade padrão do C, o ncurses primeiro armazena todo o des
    refresh();
 ```
 O ncurses usa a função `printw()` para exibir texto na tela, substituindo o `printf()`. A vantagem é que podemos manipular esse texto com as funcionalidades do ncurses como alterar a posição, formatação, etc.
-Podemos mudar a posição do cursor com move() colocando a linha e coluna para exibir o próximo texto.
-com attron() podemos formatar um texto, no nosso exemplo vamos aplicar um negrito.
 
+Podemos mudar a posição do cursor com `move()` colocando a linha e coluna para exibir o próximo texto.
+Com `attron()` podemos formatar um texto, no nosso exemplo vamos aplicar um negrito.
+
+Para não encerrar imediatamente (de forma que não conseguiriamos ver nenhuma mensagem) inserimos getch() que vai esperar o usuário pressionar alguma tecla antes de sair do programa.
+```
+   getch();
+   endwin();
+   return 0;
+```
+O programa precisa executar a instrução endwin() para fazer todo o processo de encerramento do ncurses, apagando o quadro e voltando a exibir o prompt
