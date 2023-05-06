@@ -30,42 +30,35 @@ fclose(fh);
 ```
 
 O primeiro passo é incluir o header do cURL e da `stdlib.h` que contém rotinas para manipular arquivos que vamos precisar.
-
-
+```
 /*hellocurl.c */
 #include <stdio.h>
 #include <stdlib.h>
 #include <curl/curl.h>
-
+```
 Vamos criar as variáveis que vamos precisar
 * `curl` vai receber o "objeto" do cURL
 * `rc`  vai armazenar se a inicialização do curl ocorreu com sucesso do tipo int. Por convenção é usual usar a variável rc(return code) para salvar esse tipo de informação.
 * `fh` vai fazer referência a um arquivo.
-
-
+```
 int main(){
    CURL *curl;
    int rc;
    FILE *fh;
-
-
-Inicialização um arquivo
-Vamos inicializar um arquivo com fopen()
-Essa função pede o caminho para o arquivo e o modo abertura:
-w para escrita
-r para leitura
+```
+Vamos criar um arquivo local que vai receber o resultado da transferência.
+Vamos inicializar um arquivo com `fopen()`. Essa função pede o caminho para o arquivo e o modo abertura:
+* w para escrita
+* r para leitura
+```
 fh = fopen("README", "w");
+```
 Como o arquivo não existe ele será criado.
 
-
-Inicializando o Curl
-Para inicializar utilizamos a função curl_easy_init()  
-Essa função é a forma síncrona de executar as funções onde o programa não avança enquanto não concluir. Existe a forma assíncrona do curl mas exige mais controle do programador e é um pouco mais complexa.
-Diferente do sqlite, a Inicialização do Curl o valor retornado é a referência da conexão na memória.
+Para inicializar o cURL, utilizamos a função `curl_easy_init()`. Diferente do sqlite, a Inicialização do Curl o valor retornado é a referência da conexão na memória e não um inteiro.
+```
 curl = curl_easy_init();
-
-
-Condições
+```
 Para testar se a inicialização ocorreu corretamente testamos a própria referencia.
 Quando ocorre algum erro, ele retorna NULL que é traduzido como falso no if
 
