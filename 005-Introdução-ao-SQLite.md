@@ -37,7 +37,7 @@ Nesse caso, não tratamos o erro, apenas encerramos usamos o `sql3_close` finali
 ```
 rc = sqlite3_exec(db, "CREATE TABLE TESTE", NULL, NULL, NULL);
 ```
-A funcao `sqlite3_exec()` pede 5 parâmetros, sendo os 2 primeiros essenciais. O primeiro é a referência do banco (`db`) e o segundo é uma string com a query. Os demais parâmetros são para tratamentos avançados e podem sempre ser deixados NULL para o básico.
+A função `sqlite3_exec()` pede 5 parâmetros, sendo os 2 primeiros essenciais. O primeiro é a referência do banco (`db`) e o segundo é uma string com a query. Os demais parâmetros são para tratamentos avançados e podem sempre ser deixados NULL para o básico.
 
 Nesse exemplo não vamos aprofundar no retorno das queries.
 
