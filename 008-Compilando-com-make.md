@@ -5,7 +5,7 @@ Outro problema comum é que apenas alguns arquivos fontes vão sofrendo atualiza
 Para coordenar esse trabalho você utiliza um buildsystem que cuida de estruturar o processo de compilação de todo o programa. 
 
 No mundo Linux isso é tradicionalmente feito pelo comando `make`. 
-``°
+```
 $> make 
 ```
 Apesar de digitar `make` sem parâmetro nenhum, ele automaticamente procura pelo arquivo chamado `Makefile` na pasta atual para seguir um passo a passo de compilação.
