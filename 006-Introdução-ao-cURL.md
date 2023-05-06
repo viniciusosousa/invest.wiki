@@ -12,6 +12,9 @@ int main(){
    FILE *fh;
    fh = fopen("README", "w");
    curl = curl_easy_init();
+   if(!curl){
+      return(1);
+   }
    curl_easy_setopt(curl, CURLOPT_URL, "https://raw.githubusercontent.com/curl/curl/master/README");
    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, NULL);
    curl_easy_setopt(curl, CURLOPT_WRITEDATA, fh);
@@ -59,38 +62,39 @@ Para inicializar o cURL, utilizamos a função `curl_easy_init()`. Diferente do 
 ```
 curl = curl_easy_init();
 ```
-Para testar se a inicialização ocorreu corretamente testamos a própria referencia.
-Quando ocorre algum erro, ele retorna NULL que é traduzido como falso no if
+Para testar se a inicialização ocorreu corretamente testamos a própria referencia. Quando ocorre algum erro, ele retorna NULL que é traduzido como falso no if
+```
+   if(!curl){
+      return(1);
+   }
+```
+Agora vamos definir o que vamos fazer com a conexão. As possibilidades com o CURL são inúmeras. 
+Para o exemplo, vamos fazer um download de um arquivo. Vamos baixar o readme do curl no endereço https://raw.githubusercontent.com/curl/curl/master/README
 
-
-Opções
-Agora vamos definir o que vamos fazer com a conexão. 
-As possibilidades com o CURL são inúmeras. Para o exemplo, vamos fazer um download de um arquivo. Vamos baixar o readme do curl no endereço https://raw.githubusercontent.com/curl/curl/master/README
-Para configurar as opções utilizamos curl_easy_setopt()
-O Curl define várias constantes para cada opção. Vamos utilizar 3 delas 
-CURLOPT_URL: define a URL que queremos conectar
-CURLOPT_WRITEFUNCTION: indica que vamos baixar um arquivo e permite indicar uma função para ser executada a cada quantidade pré determinada de dados. Isso é útil para fornecer um feedback para o usuário do avanço do download. Nesse exemplo não vamos informar uma função.
-CURLOPT_WRITEDATA: Nessa função indicamos uma variável que contém a referência para o arquivo que o curl vai escrever o arquivo baixado.
-
-
+Para configurar as opções utilizamos `curl_easy_setopt()`. O Curl define várias constantes para cada opção. Vamos utilizar 3 delas: 
+* CURLOPT_URL: define a URL que queremos conectar
+* CURLOPT_WRITEFUNCTION: indica a função para ser executada a cada quantidade pré determinada de dados. Nesse exemplo não vamos informar uma função.
+* CURLOPT_WRITEDATA: a variável que contém a referência para o arquivo local
+```
 curl_easy_setopt(curl, CURLOPT_URL, "https://raw.githubusercontent.com/curl/curl/master/README");
 curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, NULL);
 curl_easy_setopt(curl, CURLOPT_WRITEDATA, fh);
-
-
-Executando o CURL
-Agora executamos o Curl  e testamos para verificar se ocorreu tudo ok.
-Caso algo saia errado mostramos uma mensagem e fechamos o curl com a função curl_easy_cleanup() e o arquivo com fclose e retornamos 1 para o sistema operacional. Caso ocorra tudo ok, retornamos 1 para o sistema operacional fechando também o curl e o arquivo.
+```
+Agora executamos o Curl
+```
 rc = curl_easy_perform(curl);
-if ( rc != CURLE_OK){
+```
+Para verificar se ocorreu tudo ok, testamos o codigo de retorno. Caso algo saia errado mostramos uma mensagem e fechamos o curl com a função curl_easy_cleanup() e o arquivo com fclose e retornamos 1 para o sistema operacional. Caso ocorra tudo ok, retornamos 0 para o sistema operacional fechando o curl e o arquivo.
+```
+   if ( rc != CURLE_OK){
 	printf("Erro ao baixar o arquivo \n")
 	curl_easy_cleanup(curl);
 fclose(fh);
 	return 1;
+   }
+   printf("Arquivo baixado com  sucesso\n");
+  curl_easy_cleanup(curl);
+  fclose(fh);
+  return 0;
 }
-
-printf("Arquivo baixado com sucesso\n");
-curl_easy_cleanup(curl);
-fclose(fh);
-return 0;
-}
+```
