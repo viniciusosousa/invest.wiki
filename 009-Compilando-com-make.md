@@ -99,3 +99,57 @@ Para executar `clean` você precisa especificar explicitamente para ele ser o pr
 ```
 
  Note que ele tem que ficar no fim do arquivo senão o make iria tentar executá-lo e como ele não tem mais nenhuma dependência o make ia encerrar, que pode não ser o que queremos.
+
+## Variáveis de macro
+Na vida real existem muitas condicionais e podemos utilizar variáveis de macro para evitar ter que digitar manualmente. 
+
+As variáveis de macros têm o seguinte padrão: `nome_macro_sem_espaco = definicao` ou `"nome macro com espaco" = definicao`
+ 
+Para utilizar a macro use a sintaxe: `$(macro_name)`
+
+ Ex: determinando uma variável para determinada biblioteca e para o compilador a ser usado:
+```
+LIBFIL = graphics.lib
+CC = gcc
+
+test.exe: test.h test.obj test2.obj test3.obj
+$(CC) test.obj test2.obj test3.obj -o test.exe
+ 
+test.obj: test.c test.h
+$(CC) -c test.c
+ 
+test2.obj: test2.c test.h
+$(CC) -c test2.c $(LIBFIL)
+ 
+test3.obj: test3.c test.h
+$(CC) -c test3.c $(LIBFIL)
+```
+Algumas macros são geradas automaticamente e podemos utilizar para reduzir os comandos digitados:
+* `$@`: representa o nome do alvo
+* `$*`: nome do alvo sem extensão se existir
+* `$<`: nome da primeira dependência
+* `$^`: o nome de todas as dependências, desconsiderando duplicidades
+* `$+`: similar a $^, mas considerando duplicidades
+* `$?`: nome de todas as dependências que são mais novas que o alvo
+ 
+Assim poderíamos substituir o nosso makefile por:
+```
+CC = gcc
+
+all: test.exe
+ 
+test.exe: test.h test.obj test2.obj test3.obj
+$(CC) $^ -o $@
+ 
+test.obj: test.c test.h
+$(CC) -c $<
+ 
+test2.obj: test2.c test.h
+$(CC) -c $<
+ 
+test3.obj: test3.c test.h
+$(CC) -c $<
+ 
+clean:
+rm teste.o teste2.o test3.o hello.exe
+```
