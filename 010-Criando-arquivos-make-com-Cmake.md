@@ -4,7 +4,7 @@ Só o Linux, tem inúmeras distribuições com diferentes combinações de vers�
 
 When a package needs to be built on a different platform than the one it was developed on, its Makefile usually needs to be adjusted. For instance the compiler may have another name or require more options. 
 
-Instead, he handcrafted a little shell script called configure to automatically adjust the Makefile (see Genesis in The Autoconf Manual). 
+Instead, he handcrafted a little shell script called `configure` to automatically adjust the Makefile (see Genesis in The Autoconf Manual). 
 
 Isso criou o famoso processo de compilar no Linux. Depois de baixar o código fonte em uma pasta basta executar dentro da pasta: 
 ```
