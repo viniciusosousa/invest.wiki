@@ -20,4 +20,17 @@ $> make install
 ```
 We call this build system the GNU Build System, since it was grown out of the GNU project. 
 
+## CMakeLists.txt
+Users build a project by using a `CMakeLists.txt` file
 
+O `CMakeLists.txt` contém comandos que definem os pré requisitos para gerar os arquivos de buildsystem.
+
+Esse arquivo é incluído em cada diretório do código fonte e explica como compilar cada arquivo de forma independente de plataforma e como eles se relacionam.
+
+The project specifies its buildsystem starting with a top-level file named CMakeLists.txt using commands described in the cmake-language(7) manual
+This file is included in each directory of a source tree with the name CMakeLists.txt. 
+These files specify build targets and their dependencies as described in the cmake-buildsystem(7) manual.
+The CMake files as a primary artifact should completely specify the buildsystem and there should be no reason to populate properties manually in an IDE for example after generating the buildsystem.
+The generated buildsystem is specific to the machine used to generate it and is not redistributable.
+Generated buildsystems should generally be treated as read-only.  
+No final os usuários executam o CMake para gerar o arquivo do buildsystem conforme a plataforma que o programa será compilado.
