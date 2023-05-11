@@ -1,24 +1,8 @@
-O C e C++ é uma linguagem que pode compilar para vários ambiente (combinação de tipos de processadores, sistemas operacionais, bibliotecas dinâmicas disponíveis) diferentes.
+Usualmente na comunidade C os arquivos Makefiles não são criados manualmente conforme vimos nos exemplos anteriores. Eles são criados por Buildsystems como o Cmake.
 
-Só o Linux, tem inúmeras distribuições com diferentes combinações de versões de  bibliotecas e sistemas.
+O Cmake faz todos os ajustes no Makefile conforme o ambiente na qual o código vai ser compilado. Só o Linux, tem inúmeras distribuições com diferentes combinações de versões de bibliotecas, compiladores e a propria estrutura do sistema.
 
-Quando um pacote precisa ser construido em uma plataforma diferente da qual ela foi desenvolvida, o seu Makefile normalmente precisa ser ajustado. Por exemplo, o compilador pode ter outro nome ou precisar de mais opções. 
-
-Caso o projeto tenha intenção de ser distribuído, existem uma série de alvos esperados pela comunidade de desenvolvedores como install, uninstall, clean, etc. Em vez de criá-los manualmente, esses geradores de build system já criam eles automaticamente.
-
-Os geradores de Buildsystem tem a missão de tornar um projeto portável para várias situações criando automaticamente o Makefile conforme o ambiente que queremos compilar.
-
-O Cmake, autotools e Meson são os geradores de build systems mais populares. 
-
-Instead, he handcrafted a little shell script called `configure` to automatically adjust the Makefile (see Genesis in The Autoconf Manual). 
-
-Isso criou o famoso processo de compilar no Linux. Depois de baixar o código fonte em uma pasta basta executar dentro da pasta: 
-```
-$> ./configure 
-$> make 
-$> make install
-```
-We call this build system the GNU Build System, since it was grown out of the GNU project. 
+Alem disso ele cria alvos esperados pela comunidade de desenvolvedores como install, uninstall, clean, etc. 
 
 ## CMakeLists.txt
 Users build a project by using a `CMakeLists.txt` file
